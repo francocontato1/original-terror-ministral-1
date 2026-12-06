@@ -1,0 +1,4 @@
+node_modules/
+shot_*.png
+.vibe/
+*.log

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAVILHÃO 13 — Terror</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="loading" class="screen">
+  <div class="title-small">PAVILHÃO 13</div>
+  <div class="load-bar"><div id="load-bar-fill"></div></div>
+  <div class="hint">carregando áudios…</div>
+</div>
+
+<div id="menu" class="screen hidden">
+  <h1 class="title">PAVILHÃO 13</h1>
+  <p class="subtitle">Um jogo de terror em primeira pessoa.<br>Encontre 3 fusíveis, ligue o gerador e fuja.<br><em>Você não está sozinho.</em></p>
+  <div class="quality">
+    <span class="q-label">Qualidade:</span>
+    <button data-quality="baixa">Baixa</button>
+    <button data-quality="media" class="sel">Média</button>
+    <button data-quality="alta">Alta</button>
+  </div>
+  <button id="btn-start" class="big-btn">ENTRAR NO PAVILHÃO</button>
+  <div class="controls-help">
+    <span><b>WASD</b> mover</span>
+    <span><b>Mouse</b> olhar</span>
+    <span><b>Shift</b> correr</span>
+    <span><b>C</b> agachar</span>
+    <span><b>F</b> lanterna</span>
+    <span><b>E</b> interagir</span>
+    <span><b>ESC</b> pausar</span>
+  </div>
+  <p class="headphones">🎧 use fones de ouvido — áudio 3D posicional</p>
+</div>
+
+<div id="overlay" class="screen hidden">
+  <div id="pause-menu" class="panel hidden">
+    <h2>PAUSADO</h2>
+    <button id="btn-resume" class="big-btn">CONTINUAR</button>
+    <button id="btn-restart" class="big-btn ghost">REINICIAR</button>
+  </div>
+  <div id="death-menu" class="panel hidden">
+    <h2 class="death">ELE TE PEGOU</h2>
+    <p class="subtitle">Seu corpo foi encontrado no corredor, dois dias depois.</p>
+    <button id="btn-restart" class="big-btn">TENTAR NOVAMENTE</button>
+  </div>
+  <div id="win-menu" class="panel hidden">
+    <h2 class="win">VOCÊ ESCAPOU</h2>
+    <p class="subtitle">A chuva esconde seus passos enquanto você corre pela estrada.<br>Atrás de você, o Pavilhão 13 continua escuro.<br><em>Mas a porta ficou aberta.</em></p>
+    <button id="btn-again" class="big-btn">JOGAR DE NOVO</button>
+  </div>
+</div>
+
+<div id="note-view" class="note-overlay hidden">
+  <div class="note-paper">
+    <div class="note-title"></div>
+    <div class="note-text"></div>
+    <button class="note-close">Fechar [E]</button>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="bottom-left">
+    <div id="battery-wrap" title="Bateria da lanterna">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h11l2 2v6l-2 2H6l-2-2V9l2-2z"/><path d="M9 3v4M15 3v4" stroke-linecap="round"/></svg>
+      <div id="battery"><div id="battery-fill"></div></div>
+    </div>
+    <div id="fuse-count">⚡ 0/3 fusíveis</div>
+  </div>
+  <div id="objective"></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
